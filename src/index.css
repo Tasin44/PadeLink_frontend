@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-[#0d1b2e] text-white font-sans;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* Auth Card */
+  .auth-card {
+    @apply bg-[#112240] rounded-2xl shadow-2xl;
+  }
+
+  /* Input Field */
+  .auth-input {
+    @apply w-full bg-[#1a2f4a] border border-[#1e3a5f] text-white placeholder-gray-500
+           rounded-lg px-4 py-3 text-sm outline-none transition-all duration-200
+           focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800
+           text-white font-semibold py-3 px-6 rounded-lg
+           transition-all duration-200 text-sm tracking-wide
+           focus:outline-none focus:ring-2 focus:ring-blue-500/50
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Chip / Tag Button */
+  .chip-btn {
+    @apply border border-[#1e3a5f] text-gray-300 text-xs font-medium
+           px-3 py-1.5 rounded-full cursor-pointer transition-all duration-200
+           hover:border-blue-500 hover:text-white;
+  }
+
+  .chip-btn.selected {
+    @apply bg-blue-600 border-blue-600 text-white;
+  }
+
+  /* Radio Option */
+  .radio-option {
+    @apply flex items-start gap-3 border border-[#1e3a5f] rounded-xl p-4
+           cursor-pointer transition-all duration-200 hover:border-blue-500/50;
+  }
+
+  .radio-option.selected {
+    @apply border-blue-500 bg-blue-600/10;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.25s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
